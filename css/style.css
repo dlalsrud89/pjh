@@ -106,7 +106,24 @@ button{font-family:inherit}
 }
 .tb-btn:hover{background:#24272b;border-color:#5a5f66}
 .tb-btn:focus-visible,.brand:focus-visible{outline:2px solid var(--mark);outline-offset:2px}
-.tb-btn.fs{width:34px;padding:0}
+.tb-btn.fs{width:34px;padding:0;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;line-height:1}
+/* 버튼 안의 '가'가 현재 크기를 그대로 보여 주고, 아래 점 세 개가 작게·보통·크게 중 어디인지 표시 */
+.tb-btn.fs .fs-g{display:block;line-height:1;font-size:13px;transition:font-size .12s ease}
+.tb-btn.fs[data-step="s"] .fs-g{font-size:10px}
+.tb-btn.fs[data-step="l"] .fs-g{font-size:17px}
+.tb-btn.fs .fs-dots{display:flex;gap:3px}
+.tb-btn.fs .fs-dots i{width:3px;height:3px;background:#5a5f66}
+.tb-btn.fs[data-step="s"] .fs-dots i:nth-child(1),
+.tb-btn.fs[data-step="m"] .fs-dots i:nth-child(2),
+.tb-btn.fs[data-step="l"] .fs-dots i:nth-child(3){background:#fff}
+.fs-tip{
+  position:fixed;top:calc(var(--bar) + 8px);right:16px;z-index:60;
+  background:#111315;color:#fff;font-size:12.5px;font-weight:600;padding:7px 12px;white-space:nowrap;
+  opacity:0;transform:translateY(-4px);pointer-events:none;transition:opacity .15s ease,transform .15s ease;
+}
+.fs-tip.show{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.fs-tip,.tb-btn.fs .fs-g{transition:none}}
+@media print{.fs-tip{display:none}}
 .view-home .tb-btn.fs{display:none}
 
 /* ---------- 홈 ---------- */
@@ -481,6 +498,8 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--rule);font-si
 }
 .sheet .sec-head .eyebrow,.sheet .part-head .part-label,.sheet .label{font-weight:600;letter-spacing:.12em}
 .sheet .sec-head .eyebrow .icon{font-family:var(--sans)}
+/* 글 상단(머리 라벨, 한눈에, 목차 라벨)은 고딕 유지 */
+.sheet .masthead .label,.sheet .brief .label,.sheet .toc .label{font-family:var(--sans);font-weight:700;letter-spacing:.14em}
 .sheet h3 .num,.sheet .terms .term::before,.sheet .q .stem::before{font-size:13px;font-weight:600;letter-spacing:.04em}
 
 /* ---------- 포인트 컬러가 드러나는 곳 (본문) ---------- */
@@ -574,6 +593,9 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--rule);font-si
   .confetti{display:none}
   .burger i,.tb-chev,.gnb,.gnb > *{transition:none !important}
 }
+
+/* ---------- 버튼은 모서리를 둥글리지 않는 사각 형태 ---------- */
+button,.pdf-btn,.opt,.pn-btn,.back-home,.to-top,.search-close{border-radius:0 !important}
 
 /* ---------- 인쇄 ---------- */
 @media print{

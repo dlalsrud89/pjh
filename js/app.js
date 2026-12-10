@@ -3,7 +3,7 @@
   var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var docs=[].slice.call(document.querySelectorAll('.doc'));
   var L1_ORDER=['이슈브리핑 월간','이슈브리핑 주간','모의투자','대가클래스','딥테크','특강'];
-  var L2_ORDER={'이슈브리핑 월간':['2026년 8월','2026년 9월','2026년 10월','2026년 11월'],'모의투자':['모의투자 4기 FU 2차','모의투자 4기 FU 3차','2026 마지막 강평','2027 대회 OT'],'이슈브리핑 주간':['9월 1주차','9월 2주차','9월 3주차','9월 4주차','10월 1주차','10월 2주차','10월 3주차','10월 4주차','11월 1주차','11월 2주차','11월 3주차','11월 4주차','12월 1주차'],'대가클래스':['시즌1','시즌2','시즌3'],'딥테크':['반도체','반도체 용어','에너지','에너지 용어'],'특강':['상장사 특강','차트 특강']};
+  var L2_ORDER={'이슈브리핑 월간':['2026년 1월','2026년 2월','2026년 8월','2026년 9월','2026년 10월','2026년 11월'],'모의투자':['모의투자 4기 FU 2차','모의투자 4기 FU 3차','2026 마지막 강평','2027 대회 OT'],'이슈브리핑 주간':['1월 1주차','1월 2주차','1월 3주차','1월 4주차','2월 1주차','2월 2주차','2월 3주차','2월 4주차','9월 1주차','9월 2주차','9월 3주차','9월 4주차','10월 1주차','10월 2주차','10월 3주차','10월 4주차','11월 1주차','11월 2주차','11월 3주차','11월 4주차','12월 1주차'],'대가클래스':['시즌1','시즌2','시즌3'],'딥테크':['반도체','반도체 용어','에너지','에너지 용어'],'특강':['상장사 특강','차트 특강']};
   function $(id){return document.getElementById(id);}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
   function rank(list,v){var i=(list||[]).indexOf(v);return i<0?999:i;}
@@ -27,7 +27,7 @@
   function title(it){return it.l1+' : '+it.l2;}
 
   /* ---------- Part 단위로 나눠 보기 (지정한 강의만) ---------- */
-  var PART_SPLIT=['대가클래스','특강'],partSeq=0;
+  var PART_SPLIT=['대가클래스','특강','딥테크'],partSeq=0;
   items.forEach(function(it){
     it.parts=[];
     if(PART_SPLIT.indexOf(it.l1)<0) return;
@@ -187,13 +187,25 @@
   document.addEventListener('keydown',function(e){if(e.key==='Escape'){closeToc();closeGnb();}});
 
   /* ---------- 글자 크기 ---------- */
-  var sizes=['m','l','s'],fsBtn=$('fs-btn');
+  var sizes=['s','m','l'],fsName={s:'작게',m:'보통',l:'크게'},fsBtn=$('fs-btn'),fsTip=$('fs-tip'),fsTimer=null;
+  function fsShow(cur,tip){
+    var next=sizes[(sizes.indexOf(cur)+1)%sizes.length];
+    fsBtn.setAttribute('data-step',cur);
+    fsBtn.setAttribute('aria-label','글자 크기 : '+fsName[cur]+'. 누르면 '+fsName[next]);
+    fsBtn.title='글자 크기 : '+fsName[cur]+' (누르면 '+fsName[next]+')';
+    if(tip){
+      fsTip.textContent='글자 크기 : '+fsName[cur];
+      fsTip.classList.add('show');
+      clearTimeout(fsTimer);fsTimer=setTimeout(function(){fsTip.classList.remove('show');},1400);
+    }
+  }
   fsBtn.addEventListener('click',function(){
     var cur=root.getAttribute('data-fs')||'m';
     var next=sizes[(sizes.indexOf(cur)+1)%sizes.length];
     if(next==='m') root.removeAttribute('data-fs'); else root.setAttribute('data-fs',next);
-    fsBtn.setAttribute('aria-label','글자 크기 : '+({m:'보통',l:'크게',s:'작게'})[next]);
+    fsShow(next,true);
   });
+  fsShow(root.getAttribute('data-fs')||'m',false);
 
   /* ---------- GNB (강의 분류 메뉴) ---------- */
   var gnb=$('gnb');
@@ -211,8 +223,8 @@
       {k:'차트 특강',parts:true,f:function(it){return it.l2==='차트 특강';}}
     ],
     '딥테크':[
-      {k:'반도체',f:function(it){return /^반도체/.test(it.l2)&&!/용어/.test(it.l2);}},
-      {k:'에너지',f:function(it){return /^에너지/.test(it.l2)&&!/용어/.test(it.l2);}},
+      {k:'반도체',parts:true,f:function(it){return /^반도체/.test(it.l2)&&!/용어/.test(it.l2);}},
+      {k:'에너지',parts:true,f:function(it){return /^에너지/.test(it.l2)&&!/용어/.test(it.l2);}},
       {k:'용어정리',f:function(it){return /용어/.test(it.l2);}}
     ]
   };
