@@ -112,7 +112,7 @@ button{font-family:inherit}
 /* ---------- 홈 ---------- */
 .home{display:none}
 .js.view-home .home{display:block}
-.hero{position:relative;background:#111315 url("assets/img/img-001-89e691d0.jpg") center 42%/cover no-repeat;color:#fff;padding:clamp(72px,11vw,150px) clamp(20px,5vw,32px) clamp(56px,8vw,110px)}
+.hero{position:relative;background:#111315 url("../assets/img/img-001-89e691d0.jpg") center 42%/cover no-repeat;color:#fff;padding:clamp(72px,11vw,150px) clamp(20px,5vw,32px) clamp(56px,8vw,110px)}
 /* 배경 사진 위에 검정 15% */
 .hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.15);pointer-events:none}
 .hero-in{position:relative}
@@ -603,8 +603,8 @@ footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--rule);font-si
 }
 
 /* 메뉴별 Hero 배경 사진 */
-.hero.hm1{background-image:url("assets/img/img-002-980bd6fc.jpg");background-position:center 45%}
-.hero.hm2{background-image:url("assets/img/img-003-d0ebff5e.jpg");background-position:62% 55%}
-.hero.hm3{background-image:url("assets/img/img-004-fb250eef.jpg");background-position:center 58%}
-.hero.hm4{background-image:url("assets/img/img-005-1e0d5ce5.jpg");background-position:center 50%}
-.hero.hm5{background-image:url("assets/img/img-006-94a84904.jpg");background-position:center 40%}
+.hero.hm1{background-image:url("../assets/img/img-002-980bd6fc.jpg");background-position:center 45%}
+.hero.hm2{background-image:url("../assets/img/img-003-d0ebff5e.jpg");background-position:62% 55%}
+.hero.hm3{background-image:url("../assets/img/img-004-fb250eef.jpg");background-position:center 58%}
+.hero.hm4{background-image:url("../assets/img/img-005-1e0d5ce5.jpg");background-position:center 50%}
+.hero.hm5{background-image:url("../assets/img/img-006-94a84904.jpg");background-position:center 40%}
