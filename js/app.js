@@ -300,7 +300,7 @@
       b.addEventListener('click',function(){closeGnb();tabOf[v]=null;goCat(v);});
       gnb.appendChild(b);
     });
-    gnb.appendChild(el('div','gnb-foot','2026 강의 요약 모음 · 전체 '+items.length+'편'));
+    gnb.appendChild(el('div','gnb-foot','Lecture Archiving · 전체 '+items.length+'편'));
   }
 
   /* ---------- 섬네일 ----------
@@ -316,7 +316,7 @@
   var CAT_TINT={'이슈브리핑 월간':'#1b2a4a','이슈브리핑 주간':'#111315','모의투자':'#4a3620','대가클래스':'#23402f','딥테크':'#2e2552','특강':'#4f2630'};
   /* 임시 섬네일 : 정식 이미지를 받기 전까지 목록 카드에만 돌려 가며 씀.
      정식 이미지는 위 THUMBS, CAT_THUMBS 에 넣으면 그쪽이 먼저 적용됨. 다 바꾼 뒤에는 이 배열을 비우면 됨 */
-  var TEMP_THUMBS=["assets/img/img-060-79cc9598.jpg", "assets/img/img-061-f9ddcf15.jpg", "assets/img/img-062-fedbd1ae.jpg", "assets/img/img-063-a0b9b5b6.jpg", "assets/img/img-064-9b6fe84d.jpg", "assets/img/img-065-ebfae338.jpg", "assets/img/img-066-8ddf3ed6.jpg", "assets/img/img-067-1f186840.jpg", "assets/img/img-068-b00bb394.jpg", "assets/img/img-069-c227a76e.jpg", "assets/img/img-070-8fd6f0c7.jpg", "assets/img/img-071-d8781a93.jpg", "assets/img/img-072-97af3476.jpg", "assets/img/img-073-485e540d.jpg", "assets/img/img-074-e3343200.jpg", "assets/img/img-075-83996197.jpg", "assets/img/img-076-b460169e.jpg", "assets/img/img-077-71ee5c2c.jpg", "assets/img/img-078-dff60725.jpg", "assets/img/img-079-a5fe2070.jpg"];
+  var TEMP_THUMBS=["assets/img/img-066-79cc9598.jpg", "assets/img/img-067-f9ddcf15.jpg", "assets/img/img-068-fedbd1ae.jpg", "assets/img/img-069-a0b9b5b6.jpg", "assets/img/img-070-9b6fe84d.jpg", "assets/img/img-071-ebfae338.jpg", "assets/img/img-072-8ddf3ed6.jpg", "assets/img/img-073-1f186840.jpg", "assets/img/img-074-b00bb394.jpg", "assets/img/img-075-c227a76e.jpg", "assets/img/img-076-8fd6f0c7.jpg", "assets/img/img-077-d8781a93.jpg", "assets/img/img-078-97af3476.jpg", "assets/img/img-079-485e540d.jpg", "assets/img/img-080-e3343200.jpg", "assets/img/img-081-83996197.jpg", "assets/img/img-082-b460169e.jpg", "assets/img/img-083-71ee5c2c.jpg", "assets/img/img-084-dff60725.jpg", "assets/img/img-085-a5fe2070.jpg"];
   var tempOrder=items.slice().sort(function(a,b){
     if(a.date!==b.date) return a.date<b.date?1:-1;
     return a.order-b.order;
@@ -358,9 +358,28 @@
   });
 
   /* ---------- 홈 (목록) ---------- */
-  var cardsBox=$('cards'),heroTitle=$('hero-title'),heroDesc=$('hero-desc'),SITE=heroTitle.textContent;
+  var cardsBox=$('cards'),heroTitle=$('hero-title'),heroDesc=$('hero-desc'),SITE=heroTitle.innerHTML;
   /* 최신순이 아니라 회차 순서(1, 2, 3)대로 보여줄 메뉴 */
   var ORDERED_MENUS=['대가클래스'];
+  /* Hero 위쪽 작은 영문 라벨 : 메뉴마다 다르게 */
+  var HERO_LABEL={
+    '전체':'PJH Lecture Archiving',
+    '이슈브리핑':'Issue Briefing',
+    '모의투자':'The Investment Club',
+    '대가클래스':'The Masters Class',
+    '딥테크':'The Deep Tech Class',
+    '특강':'Special Lecture'
+  };
+  /* Hero 설명 줄 : 메뉴마다 그 강의를 한 줄로 요약 */
+  var HERO_DESC={
+    '이슈브리핑':'한 주와 한 달의 시장을 움직인 이슈를 맥락으로 잇다',
+    '모의투자':'실전 전에 매매 습관 교정, 시나리오 수립과 일지 복기',
+    '대가클래스':'대가의 책 함께 읽기, 그들의 생각을 나의 투자 원칙으로',
+    '딥테크':'산업 하나를 밑바닥부터 학습, 공정·기업·패권을 한 장의 지도로',
+    '특강':'자본조달, 차트 등 한 가지 주제를 깊게 파고드는 강의'
+  };
+  /* Hero 배경 사진 : 홈은 기본 사진, 메뉴는 순서대로 hm1~hm5 */
+  var HERO_PHOTO=['이슈브리핑','모의투자','대가클래스','딥테크','특강'];
   var tabBox=$('l2tabs'),chipBox=$('chips'),tabOf={},chipOf={};
   function renderHome(cat){
     var defs=TABS[cat]||[],tab=defs.length?(tabOf[cat]||null):null;
@@ -384,10 +403,13 @@
       if(a.date!==b.date) return a.date<b.date?1:-1;
       return a.order-b.order;
     });
-    heroTitle.textContent=cat==='전체'?SITE:cat;
+    $('hero-eyebrow').textContent=HERO_LABEL[cat]||HERO_LABEL['전체'];
+    var heroBox=$('hero'),hk=HERO_PHOTO.indexOf(cat);
+    heroBox.className='hero'+(hk>=0?' hm'+(hk+1):'');
+    if(cat==='전체')heroTitle.innerHTML=SITE;else heroTitle.textContent=cat;
     heroDesc.textContent=cat==='전체'
-      ? '이슈브리핑, 모의투자, 대가클래스, 딥테크, 특강을 한 편씩 읽기 좋게 정리한 '+items.length+'편의 글'
-      : cat+' '+all.length+'편';
+      ? '지식에 대한 투자가 가장 높은 이자를 낸다'
+      : (HERO_DESC[cat]||cat+' '+all.length+'편');
     tabBox.textContent='';
     if(defs.length){
       [null].concat(defs.map(function(d){return d.k;})).forEach(function(k){
