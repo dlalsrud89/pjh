@@ -134,6 +134,9 @@ button{font-family:inherit}
 .hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.15);pointer-events:none}
 .hero-in{position:relative}
 .hero-in{max-width:var(--wide);margin:0 auto}
+.lec-count{margin:28px 0 0;font-size:15px;font-weight:600;line-height:1.4;letter-spacing:-.01em;color:var(--ink-2)}
+.lec-count b{font-weight:800;color:var(--ink)}
+.lec-count[hidden]{display:none}
 .hero .eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mark);margin:0 0 16px}
 .hero h1{font-size:clamp(34px,7vw,60px);font-weight:800;line-height:1.12;letter-spacing:-.045em;margin:0}
 .hero p{margin:18px 0 0;font-size:clamp(15px,2.2vw,17px);line-height:1.7;color:#f1f1ee;max-width:34em}
