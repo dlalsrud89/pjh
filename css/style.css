@@ -134,7 +134,7 @@ button{font-family:inherit}
 .hero::before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.15);pointer-events:none}
 .hero-in{position:relative}
 .hero-in{max-width:var(--wide);margin:0 auto}
-.hero .eyebrow{font-size:15px;font-weight:700;letter-spacing:.02em;color:var(--mark);margin:0 0 16px}
+.hero .eyebrow{font-size:14px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--mark);margin:0 0 16px}
 .hero h1{font-size:clamp(34px,7vw,60px);font-weight:800;line-height:1.12;letter-spacing:-.045em;margin:0}
 .hero p{margin:18px 0 0;font-size:clamp(15px,2.2vw,17px);line-height:1.7;color:#f1f1ee;max-width:34em}
 .home-body{max-width:var(--wide);margin:0 auto;padding:12px clamp(20px,5vw,32px) 96px}
@@ -246,6 +246,14 @@ button{font-family:inherit}
 .print-hint{display:none;margin:10px 0 0;font-size:13px;line-height:1.6;color:var(--ink-3)}
 .print-hint.show{display:block}
 @media (max-width:640px){.pdf-btn{margin-left:0;margin-top:8px}}
+/* MD로 복사 : 이슈브리핑 본문 하단 */
+.md-copy{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:56px 0 0;padding:20px 0 0;border-top:1px solid var(--hairline)}
+.md-btn{display:inline-flex;align-items:center;gap:8px;background:var(--ink);border:1px solid var(--ink);color:#fff;padding:11px 18px;font-family:var(--sans);font-size:14px;font-weight:700;cursor:pointer}
+.md-btn:hover{background:none;color:var(--ink)}
+.md-btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.md-btn.done{background:none;color:var(--ink)}
+.md-msg{font-family:var(--sans);font-size:13px;color:var(--ink-3)}
+@media print{.md-copy{display:none !important}}
 
 /* ---------- 리드(한눈에) ---------- */
 .brief{margin:36px 0 0;padding:28px clamp(20px,4vw,32px);background:var(--wash);border-radius:16px}

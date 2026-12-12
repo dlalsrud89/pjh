@@ -2,8 +2,8 @@
   var root=document.documentElement;
   var calm=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var docs=[].slice.call(document.querySelectorAll('.doc'));
-  var L1_ORDER=['이슈브리핑 월간','이슈브리핑 주간','모의투자','대가클래스','딥테크','특강'];
-  var L2_ORDER={'이슈브리핑 월간':['2026년 1월','2026년 2월','2026년 8월','2026년 9월','2026년 10월','2026년 11월'],'모의투자':['모의투자 4기 FU 2차','모의투자 4기 FU 3차','2026 마지막 강평','2027 대회 OT'],'이슈브리핑 주간':['1월 1주차','1월 2주차','1월 3주차','1월 4주차','2월 1주차','2월 2주차','2월 3주차','2월 4주차','9월 1주차','9월 2주차','9월 3주차','9월 4주차','10월 1주차','10월 2주차','10월 3주차','10월 4주차','11월 1주차','11월 2주차','11월 3주차','11월 4주차','12월 1주차'],'대가클래스':['시즌1','시즌2','시즌3'],'딥테크':['반도체','반도체 용어','에너지','에너지 용어'],'특강':['상장사 특강','차트 특강']};
+  var L1_ORDER=['이슈브리핑 월간','이슈브리핑 주간','이슈브리핑 용어','모의투자','대가클래스','대가클래스 인물','딥테크','특강'];
+  var L2_ORDER={'대가클래스 인물':['제럴드 로브','하워드 막스','100배 주식','제시 리버모어','찰리 멍거','워런 버핏'],'이슈브리핑 용어':['용어 사전'],'이슈브리핑 월간':['2026년 1월','2026년 2월','2026년 3월','2026년 4월','2026년 5월','2026년 6월','2026년 7월','2026년 8월','2026년 9월','2026년 10월','2026년 11월'],'모의투자':['모의투자 1기 OT','모의투자 1기 FU 1차','모의투자 1기 FU 2차','모의투자 1기 종강','모의투자 2기 OT','모의투자 2기 FU 1차','모의투자 2기 FU 2차','모의투자 2기 FU 3차','모의투자 2기 강평','모의투자 2기 대회 데이터','모의투자 3기 OT','모의투자 3기 FU 1차','모의투자 3기 FU 2차','모의투자 3기 FU 3차','모의투자 3기 강평','모의투자 4기 OT','모의투자 4기 FU 1차','모의투자 4기 FU 2차','모의투자 4기 FU 3차','2026 마지막 강평','2027 대회 OT'],'이슈브리핑 주간':['1월 1주차','1월 2주차','1월 3주차','1월 4주차','2월 1주차','2월 2주차','2월 3주차','2월 4주차','3월 1주차','3월 2주차','3월 3주차','3월 4주차','4월 1주차','4월 2주차','4월 3주차','4월 4주차','5월 1주차','5월 2주차','5월 3주차','5월 4주차','6월 1주차','6월 2주차','6월 3주차','6월 4주차','7월 1주차','7월 2주차','7월 3주차','7월 4주차','8월 1주차','8월 2주차','8월 3주차','8월 4주차','9월 1주차','9월 2주차','9월 3주차','9월 4주차','10월 1주차','10월 2주차','10월 3주차','10월 4주차','11월 1주차','11월 2주차','11월 3주차','11월 4주차','12월 1주차','12월 2주차'],'대가클래스':['시즌1','시즌2','시즌3'],'딥테크':['반도체','반도체 용어','에너지','에너지 용어','전기'],'특강':['상장사 특강','차트 특강']};
   function $(id){return document.getElementById(id);}
   function el(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
   function rank(list,v){var i=(list||[]).indexOf(v);return i<0?999:i;}
@@ -210,13 +210,22 @@
   /* ---------- GNB (강의 분류 메뉴) ---------- */
   var gnb=$('gnb');
   /* 여러 강의를 한 메뉴로 묶음. 묶인 메뉴는 목록 화면에서 하위 탭으로 나뉨 */
-  var MENU_GROUPS={'이슈브리핑':['이슈브리핑 월간','이슈브리핑 주간']};
+  var MENU_GROUPS={'이슈브리핑':['이슈브리핑 월간','이슈브리핑 주간','이슈브리핑 용어'],'대가클래스':['대가클래스','대가클래스 인물']};
+  function isGloss(it){return /용어$/.test(it.l1)&&menuOf(it.l1)==='이슈브리핑';}
   /* 2단계 탭 : 메뉴 아래 분류.  3단계 칩 : 탭 아래 분류(있을 때만) */
   var TABS={
     '대가클래스':[
-      {k:'시즌1',parts:true,f:function(it){return it.l2==='시즌1';}},
-      {k:'시즌2',parts:true,f:function(it){return it.l2==='시즌2';}},
-      {k:'시즌3',parts:true,f:function(it){return it.l2==='시즌3';}}
+      {k:'시즌1',parts:true,f:function(it){return it.l1==='대가클래스'&&it.l2==='시즌1';}},
+      {k:'시즌2',parts:true,f:function(it){return it.l1==='대가클래스'&&it.l2==='시즌2';}},
+      {k:'시즌3',parts:true,f:function(it){return it.l1==='대가클래스'&&it.l2==='시즌3';}},
+      {k:'대가 소개',f:function(it){return it.l1==='대가클래스 인물';}}
+    ],
+    '모의투자':[
+      {k:'1기',f:function(it){return /모의투자 1기/.test(it.l2);}},
+      {k:'2기',f:function(it){return /모의투자 2기/.test(it.l2);}},
+      {k:'3기',f:function(it){return /모의투자 3기/.test(it.l2);}},
+      {k:'4기',f:function(it){return /모의투자 4기/.test(it.l2);}},
+      {k:'총평·대회',f:function(it){return it.l1==='모의투자'&&!/모의투자 [1-4]기/.test(it.l2);}}
     ],
     '특강':[
       {k:'상장사 특강',parts:true,f:function(it){return it.l2==='상장사 특강';}},
@@ -224,7 +233,8 @@
     ],
     '딥테크':[
       {k:'반도체',parts:true,f:function(it){return /^반도체/.test(it.l2)&&!/용어/.test(it.l2);}},
-      {k:'에너지',parts:true,f:function(it){return /^에너지/.test(it.l2)&&!/용어/.test(it.l2);}},
+      {k:'원유와 패권',parts:true,f:function(it){return /^에너지/.test(it.l2)&&!/용어/.test(it.l2);}},
+      {k:'전기와 원자력',parts:true,f:function(it){return /^전기/.test(it.l2)&&!/용어/.test(it.l2);}},
       {k:'용어정리',f:function(it){return /용어/.test(it.l2);}}
     ]
   };
@@ -242,13 +252,15 @@
     var halves=[];
     items.forEach(function(it){
       if(menuOf(it.l1)!==menu) return;
-      it.per=periodOf(it);
+      it.per=isGloss(it)?null:periodOf(it);
       if(it.per&&!halves.some(function(h){return h.k===it.per.half;})) halves.push({k:it.per.half,o:it.per.y*10+(it.per.m<=6?1:2)});
     });
     halves.sort(function(a,b){return b.o-a.o;});
     TABS[menu]=halves.map(function(h){
       return {k:h.k,f:function(it){return !!it.per&&it.per.half===h.k;},chip:function(it){return it.per?it.per.m+'월':'';}};
     });
+    /* 시기와 무관한 용어 사전은 마지막 탭으로 따로 둠 */
+    if(items.some(function(it){return menuOf(it.l1)===menu&&isGloss(it);})) TABS[menu].push({k:'용어',f:function(it){return isGloss(it);}});
   });
   function perSort(a,b){
     var ka=a.per?a.per.key:0,kb=b.per?b.per.key:0;
@@ -319,16 +331,14 @@
      이미지를 넣는 곳. 값은 이미지 파일 경로나 data URI.
      THUMBS : 글 하나에 지정 (키는 '강의/회차').  CAT_THUMBS : 강의 전체의 기본 이미지.
      비워 두면 강의별 색상의 글자 커버가 대신 나옴 */
-  var THUMBS={
-    /* '딥테크/에너지':'thumbs/deeptech-energy.jpg', */
-  };
+  var THUMBS={"대가클래스 인물/제럴드 로브": "assets/img/img-007-d8cf082d.jpg", "대가클래스 인물/하워드 막스": "assets/img/img-008-c510662c.jpg", "대가클래스 인물/제시 리버모어": "assets/img/img-009-35b1073e.jpg", "대가클래스 인물/찰리 멍거": "assets/img/img-010-9ddcd649.jpg", "대가클래스 인물/워런 버핏": "assets/img/img-011-c65f7890.jpg", "이슈브리핑 주간/11월 3주차": "assets/img/img-012-6775ff13.jpg", "이슈브리핑 주간/1월 1주차": "assets/img/img-013-be8d596b.jpg", "이슈브리핑 주간/1월 2주차": "assets/img/img-014-ef986bfa.jpg", "이슈브리핑 주간/1월 3주차": "assets/img/img-015-4ff3c82e.jpg", "이슈브리핑 주간/1월 4주차": "assets/img/img-016-80257d07.jpg", "이슈브리핑 월간/2026년 1월": "assets/img/img-017-3424081f.jpg", "이슈브리핑 주간/2월 1주차": "assets/img/img-018-d92c7fba.jpg", "이슈브리핑 주간/2월 2주차": "assets/img/img-019-af000cf1.jpg", "이슈브리핑 주간/2월 3주차": "assets/img/img-020-2c425f75.jpg", "이슈브리핑 주간/2월 4주차": "assets/img/img-021-0d72fe23.jpg", "이슈브리핑 월간/2026년 2월": "assets/img/img-022-0e679ef8.jpg", "이슈브리핑 주간/3월 1주차": "assets/img/img-023-41ac4ca3.jpg", "이슈브리핑 주간/3월 2주차": "assets/img/img-024-26dd06df.jpg", "이슈브리핑 주간/3월 3주차": "assets/img/img-025-96f350be.jpg", "이슈브리핑 주간/3월 4주차": "assets/img/img-026-055f0353.jpg", "이슈브리핑 월간/2026년 3월": "assets/img/img-027-935c7094.jpg"}; /* art/thumbs.json 에서 주입 */
   var CAT_THUMBS={
     /* '이슈브리핑 주간':'thumbs/weekly.jpg', */
   };
   var CAT_TINT={'이슈브리핑 월간':'#1b2a4a','이슈브리핑 주간':'#111315','모의투자':'#4a3620','대가클래스':'#23402f','딥테크':'#2e2552','특강':'#4f2630'};
   /* 임시 섬네일 : 정식 이미지를 받기 전까지 목록 카드에만 돌려 가며 씀.
      정식 이미지는 위 THUMBS, CAT_THUMBS 에 넣으면 그쪽이 먼저 적용됨. 다 바꾼 뒤에는 이 배열을 비우면 됨 */
-  var TEMP_THUMBS=["assets/img/img-066-79cc9598.jpg", "assets/img/img-067-f9ddcf15.jpg", "assets/img/img-068-fedbd1ae.jpg", "assets/img/img-069-a0b9b5b6.jpg", "assets/img/img-070-9b6fe84d.jpg", "assets/img/img-071-ebfae338.jpg", "assets/img/img-072-8ddf3ed6.jpg", "assets/img/img-073-1f186840.jpg", "assets/img/img-074-b00bb394.jpg", "assets/img/img-075-c227a76e.jpg", "assets/img/img-076-8fd6f0c7.jpg", "assets/img/img-077-d8781a93.jpg", "assets/img/img-078-97af3476.jpg", "assets/img/img-079-485e540d.jpg", "assets/img/img-080-e3343200.jpg", "assets/img/img-081-83996197.jpg", "assets/img/img-082-b460169e.jpg", "assets/img/img-083-71ee5c2c.jpg", "assets/img/img-084-dff60725.jpg", "assets/img/img-085-a5fe2070.jpg"];
+  var TEMP_THUMBS=["assets/img/img-028-79cc9598.jpg", "assets/img/img-029-f9ddcf15.jpg", "assets/img/img-030-fedbd1ae.jpg", "assets/img/img-031-a0b9b5b6.jpg", "assets/img/img-032-9b6fe84d.jpg", "assets/img/img-033-ebfae338.jpg", "assets/img/img-034-8ddf3ed6.jpg", "assets/img/img-035-1f186840.jpg", "assets/img/img-036-b00bb394.jpg", "assets/img/img-037-c227a76e.jpg", "assets/img/img-038-8fd6f0c7.jpg", "assets/img/img-039-d8781a93.jpg", "assets/img/img-040-97af3476.jpg", "assets/img/img-041-485e540d.jpg", "assets/img/img-042-e3343200.jpg", "assets/img/img-043-83996197.jpg", "assets/img/img-044-b460169e.jpg", "assets/img/img-045-71ee5c2c.jpg", "assets/img/img-046-dff60725.jpg", "assets/img/img-047-a5fe2070.jpg"];
   var tempOrder=items.slice().sort(function(a,b){
     if(a.date!==b.date) return a.date<b.date?1:-1;
     return a.order-b.order;
@@ -344,7 +354,7 @@
     var src=thumbSrc(it,part);
     if(src){
       var img=el('img');img.src=src;img.alt='';img.loading='lazy';
-      img.onerror=function(){img.remove();box.appendChild(placeholder(it,idx,part));};
+      img.onerror=function(){var n=TEMP_THUMBS.length,fb=(!part&&n)?TEMP_THUMBS[tempOrder.indexOf(it)%n]:'';if(fb&&img.src!==fb&&!img.dataset.fb){img.dataset.fb='1';img.src=fb;return;}img.remove();box.appendChild(placeholder(it,idx,part));};
       box.appendChild(img);
     }else{
       box.appendChild(placeholder(it,idx,part));
@@ -399,6 +409,8 @@
     if(!def) tab=null;
     var all=items.filter(function(it){return inMenu(it,cat);});
     var list=def?all.filter(def.f):all;
+    /* 시기별 메뉴의 전체 탭에는 시기가 없는 글(용어 사전)을 넣지 않음 */
+    if(!def&&PERIOD_MENUS.indexOf(cat)>=0) list=list.filter(function(it){return !!it.per;});
     /* 칩 */
     var ckey=cat+'/'+tab,chip=null,chipKeys=[],isPeriod=PERIOD_MENUS.indexOf(cat)>=0;
     if(def&&def.chip){
@@ -740,6 +752,131 @@
     });
   }
   window.addEventListener('beforeprint',function(){if(current)buildAnswers(current.el);});
+
+  /* ---------- MD로 복사 : 이슈브리핑 본문 하단 ---------- */
+  function mdText(n){return (n?n.textContent:'').replace(/\s+/g,' ').trim();}
+  function mdOwn(li){
+    var s='';[].forEach.call(li.childNodes,function(c){
+      if(c.nodeType===3) s+=c.textContent;
+      else if(c.nodeType===1&&!/^(UL|OL)$/.test(c.tagName)) s+=c.textContent;
+    });
+    return s.replace(/\s+/g,' ').trim();
+  }
+  function mdList(ul,depth){
+    var out=[];
+    [].forEach.call(ul.children,function(li){
+      if(li.tagName!=='LI') return;
+      out.push(new Array(depth+1).join('  ')+'- '+mdOwn(li));
+      [].forEach.call(li.children,function(c){if(/^(UL|OL)$/.test(c.tagName)) out=out.concat(mdList(c,depth+1));});
+    });
+    return out;
+  }
+  function mdBlock(node,out){
+    [].forEach.call(node.children,function(c){
+      var cl=c.classList,tag=c.tagName;
+      if(cl.contains('sec-head')||cl.contains('score')||cl.contains('answer-key')||cl.contains('print-only')||cl.contains('md-copy')) return;
+      if(tag==='H3'){
+        var num=c.querySelector('.num'),t=mdText(c);
+        if(num) t=t.slice(mdText(num).length).trim();
+        out.push('','### '+t,'');
+      }else if(tag==='UL'||tag==='OL'){
+        out.push.apply(out,mdList(c,0));
+      }else if(cl.contains('pull')){
+        var ps=c.querySelectorAll('p'),ci=c.querySelector('cite');
+        out.push('');
+        if(ps.length) [].forEach.call(ps,function(p){out.push('> '+mdText(p));}); else out.push('> '+mdText(c));
+        if(ci) out.push('> ('+mdText(ci)+')');
+        out.push('');
+      }else if(cl.contains('timeline')){
+        out.push('');
+        [].forEach.call(c.querySelectorAll('.step'),function(st){out.push('- '+mdText(st.querySelector('.when'))+' : '+mdText(st.querySelector('.what')));});
+        out.push('');
+      }else if(tag==='DL'){
+        [].forEach.call(c.querySelectorAll('.term'),function(tm){
+          var dt=tm.querySelector('dt'),en=dt?dt.querySelector('.en'):null,name=mdText(dt);
+          if(en){name=name.slice(0,name.length-mdText(en).length).trim()+' ('+mdText(en)+')';}
+          out.push('- '+name+' : '+mdText(tm.querySelector('dd')));
+        });
+      }else if(cl.contains('quiz')){
+        [].forEach.call(c.querySelectorAll('.q'),function(q,i){
+          out.push((i+1)+'. '+mdText(q.querySelector('.stem')));
+          [].forEach.call(q.querySelectorAll('.opt'),function(o){
+            out.push('   - '+o.getAttribute('data-o')+') '+mdText(o.querySelector('.t')));
+          });
+          var ex=q.querySelector('.explain p');
+          if(ex) out.push('   - 해설 : '+mdText(ex));
+        });
+      }else if(tag==='P'){
+        var t2=mdText(c);if(t2) out.push('',t2,'');
+      }else if(tag==='DIV'||tag==='SECTION'){
+        mdBlock(c,out);
+      }
+    });
+  }
+  function toMarkdown(doc){
+    var sheet=doc.querySelector('.sheet'),out=[];
+    var wm=mdText(sheet.querySelector('.wordmark')),by=sheet.querySelector('.byline'),bits=[];
+    if(by) [].forEach.call(by.children,function(s){if(s.tagName==='SPAN'&&!s.classList.contains('dot')) bits.push(mdText(s));});
+    out.push('# '+wm+(bits.length?' · '+bits[0]:''));
+    if(bits.length>1) out.push('',bits.slice(1).join(' · '));
+    var brief=sheet.querySelector('.brief');
+    if(brief){out.push('','## '+mdText(brief.querySelector('.label')),'');out.push.apply(out,mdList(brief.querySelector('ul'),0));}
+    [].forEach.call(sheet.children,function(c){
+      var cl=c.classList;
+      if(cl.contains('part-head')){
+        out.push('','## '+mdText(c.querySelector('h2')),'');
+        var lead=c.querySelector('.part-lead');if(lead) out.push(mdText(lead),'');
+      }else if(c.tagName==='SECTION'){
+        out.push('','## '+mdText(c.querySelector('.sec-head h2')||c.querySelector('h2')),'');
+        mdBlock(c,out);
+      }else if(cl.contains('memo')){
+        out.push('','## '+mdText(c.querySelector('.label')),'');
+        var p=c.querySelector('blockquote p');
+        if(p) p.innerHTML.split(/<br\s*\/?>/i).forEach(function(h){
+          var d=document.createElement('div');d.innerHTML=h;var t=mdText(d);if(t) out.push('> '+t);
+        });
+      }else if(cl.contains('pull')){
+        mdBlock({children:[c]},out);
+      }else if(c.tagName==='FOOTER'){
+        var f=[];[].forEach.call(c.querySelectorAll('span'),function(s){f.push(mdText(s));});
+        out.push('','---','',f.join(' · '));
+      }
+    });
+    return out.join('\n').replace(/\n{3,}/g,'\n\n').trim()+'\n';
+  }
+  function copyText(text,done){
+    function fallback(){
+      var ta=document.createElement('textarea');ta.value=text;ta.setAttribute('readonly','');
+      ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();
+      var ok=false;try{ok=document.execCommand('copy');}catch(e){}
+      document.body.removeChild(ta);done(ok);
+    }
+    if(navigator.clipboard&&navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){done(true);},fallback);
+    }else fallback();
+  }
+  items.forEach(function(it){
+    if(!/^이슈브리핑/.test(it.l1)) return;
+    var sheet=it.el.querySelector('.sheet'),foot=sheet&&sheet.querySelector(':scope > footer');
+    if(!sheet) return;
+    var box=el('div','md-copy'),btn=el('button','md-btn'),lab=el('span','md-lab','MD로 복사'),msg=el('span','md-msg','본문 전체를 마크다운 텍스트로 복사합니다');
+    btn.type='button';
+    btn.innerHTML='<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11"/><path d="M5 15V4h11"/></svg>';
+    btn.appendChild(lab);msg.setAttribute('role','status');msg.setAttribute('aria-live','polite');
+    box.appendChild(btn);box.appendChild(msg);
+    if(foot) sheet.insertBefore(box,foot); else sheet.appendChild(box);
+    var timer=null;
+    btn.addEventListener('click',function(){
+      copyText(toMarkdown(it.el),function(ok){
+        lab.textContent=ok?'복사했습니다':'복사하지 못했습니다';
+        msg.textContent=ok?'메모 앱이나 문서에 붙여 넣으면 됩니다':'브라우저가 복사를 막았습니다. 다시 눌러 주세요';
+        btn.classList.toggle('done',ok);
+        clearTimeout(timer);
+        timer=setTimeout(function(){lab.textContent='MD로 복사';msg.textContent='본문 전체를 마크다운 텍스트로 복사합니다';btn.classList.remove('done');},2200);
+      });
+    });
+  });
+  window.__toMarkdown=toMarkdown;
 
   docs.forEach(function(doc){
     var pdfBtn=doc.querySelector('.pdf-btn'),printHint=doc.querySelector('.print-hint');
